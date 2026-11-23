@@ -21,7 +21,7 @@ function majorData(major: InstanceHandle) {
 function addonData(addon: InstanceHandle) {
     const preset = addon.getEnum('Presets', { StatusBadge: 'StatusBadge', IconPrimary: 'IconPrimary', IconSecondary: 'IconSecondary', IconTertiary: 'IconTertiary', IconCustom: 'IconCustom', SwapMe: 'SwapMe' });
     if (preset === undefined) throw new Error('Неизвестный Addon.Presets');
-    const children = addon.findLayers(n => n.type === 'INSTANCE', { path: [], traverseInstances: false }).filter((n): n is InstanceHandle => n.type === 'INSTANCE');
+    const children = addon.findLayers(n => n.type === 'INSTANCE', { traverseInstances: false }).filter((n): n is InstanceHandle => n.type === 'INSTANCE');
     if (children.length !== 1) throw new Error('Addon должен содержать один реальный компонент');
     const child = children[0];
     if (child.symbolId === '26906:10171') throw new Error('Замените SwapMe реальным компонентом');

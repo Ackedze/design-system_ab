@@ -22,7 +22,8 @@ import { PaymentMaskedNumber } from 'arui-private/payment-masked-number';
   Реальный formatter arui сам применяет группировку и сохраняет последние четыре.
 - Root BOOLEAN RightAddon управляет настоящим `rightAddon`. Все шесть presets
   прочитаны. Реальный дочерний компонент разрешается динамически и его Code Connect
-  исполняется. Nestable StatusBadge с объявленными imports можно встроить;
+  исполняется. Поиск внутри Addon сохраняет фактический путь вложенности от root.
+  Nestable StatusBadge с объявленными imports можно встроить;
   остальные состояния требуют реального ReactNode приложения, сохраняющего
   выбранное дополнение и контекстный цвет PaintMe. Placeholder SwapMe отклоняется.
 - `className` — обязательный контекст приложения: он должен задавать опубликованную
@@ -40,8 +41,11 @@ API; он не меняет lifecycle Hub, Apollo-контракты, нормы
 
 Связь опубликована 23.11.2026 официальным CLI с validation. Прямой Figma MCP
 readback подтвердил hasTemplate=true, правильный public import/source и непустой
-snippet, точно совпавший с native preview. [Фактический результат](publication/2026-11-23.snippets.json),
-[receipt](publication/2026-11-23.json). Служебные диагностические шаблоны не публиковались.
+snippet, точно совпавший с native preview. Текущая r2 исправляет поиск активного
+вложенного Addon; тесты используют полные ancestor paths.
+[Фактический результат r2](publication/2026-11-23-r2.snippets.json),
+[receipt r2](publication/2026-11-23-r2.json). [Первая публикация](publication/2026-11-23.json)
+сохранена как история. Служебные диагностические шаблоны не публиковались.
 
 7 групп тестов: strict template types, account/card и masked state, отрицательные
 свойства/форматы, все addon presets и imports, реальные source formatter/ellipsis/

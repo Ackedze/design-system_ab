@@ -502,8 +502,8 @@
   "nativePreview": {
     "readOnly": true,
     "cliVersion": "1.4.9",
-    "templateSha256": "745b725c2521638b9c96ae521f51097b87a0e5c25c42245b6b7381eb38f4794e",
-    "helperSha256": "aab9f794979677f58877e5671a1af61abdd508a3029fdcf841bc5dc6595f75d5",
+    "templateSha256": "96fbdc0e57cb656f92413c66e6ff91dd4da6a07aebf3f663b481e60c6ed3b6b8",
+    "helperSha256": "559547d074a316ed0551025c00ed856c3d1edd35f0450436bc8aaa226e1253c6",
     "defaultSnippet": "type Props = ComponentProps<typeof PaymentMaskedNumber>;\n// number приходит из модели приложения. Цифры из макета не становятся production data.\n// className задаёт опубликованный парный text style и общий цветовой токен Major/Minor.\nfunction Example({ number, className }: {\n    number: Props['number']; className: NonNullable<Props['className']>;\n    \n    \n}) {\n    const type: Props['type'] = \"account\";\n    \n    const digits = /^[0-9]{20}$/;\n    if (!digits.test(number)) throw new Error('Нужен полный номер без разделителей');\n    if (!className.trim()) throw new Error('Нужен className с типографикой и общим цветовым токеном');\n    \n    return <PaymentMaskedNumber type={type} number={number} hideNumber={false}\n        className={className}\n    />;\n}",
     "cases": [
       {
@@ -650,6 +650,8 @@
         "error": "Замените SwapMe реальным компонентом"
       }
     ],
-    "diagnosticCopiesPublished": false
+    "diagnosticCopiesPublished": false,
+    "revision": "r2",
+    "scopedSelectorRegression": "Full ancestor paths preserve active nested Addon; fixture failed before removal of the extra empty-path constraint and passed afterwards."
   }
 }

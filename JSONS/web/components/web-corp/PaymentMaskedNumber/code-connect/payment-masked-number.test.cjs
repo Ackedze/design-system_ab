@@ -37,7 +37,7 @@ function fixture({
   const major = context.anatomy[0],
     minor = context.anatomy[1];
   const text = (name, textContent) => ({ type: 'TEXT', name, textContent });
-  return {
+  const root = {
     name: 'PaymentMaskedNumber',
     type: 'INSTANCE',
     symbolId: context.root.id,
@@ -82,6 +82,13 @@ function fixture({
         : []),
     ],
   };
+  function paths(node, parents = []) {
+    node.path = parents;
+    for (const child of node.children ?? [])
+      paths(child, node === root ? [] : [...parents, node.name]);
+  }
+  paths(root);
+  return root;
 }
 function render(f = fixture()) {
   return runtime.evaluate(
@@ -401,7 +408,7 @@ test('native default preview and immutable evidence match current output', () =>
     );
   const published = path.join(
     __dirname,
-    'publication/2026-11-23.snippets.json'
+    'publication/2026-11-23-r2.snippets.json'
   );
   if (fs.existsSync(published)) {
     const rows = JSON.parse(fs.readFileSync(published)).readbacks;
