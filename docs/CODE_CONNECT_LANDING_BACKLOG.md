@@ -129,7 +129,7 @@ Desktop и Mobile Web проверяются отдельно; наличие de
 
 ## Дополнительные компоненты по отдельному поручению
 
-Эти компоненты добавлены владельцем 05.11.2026 по конкретным Figma-ссылкам.
+Эти компоненты добавляются владельцем отдельными поручениями.
 Их включение не означает обязательного использования в лендингах.
 
 | ID | Компонент | Статус |
@@ -137,6 +137,8 @@ Desktop и Mobile Web проверяются отдельно; наличие de
 | CC-EXT-01 | Onboarding Hint | **Опубликован и проверен.** [Файлы и отчёт](../JSONS/web/components/web-corp/Onboarding%20Hint%20%5BD%5D/code-connect/README.md). Default export `arui-private/onboarding-hint`; 12 вариантов + set native preview, 7 групп тестов. Настоящий anchor, visible, callbacks и dataTestId задаёт приложение. Source использует TooltipDesktop; browser/mobile/полный SDK отдельно не проверены. |
 | CC-EXT-02 | Onboarding Tooltip | **Опубликован и проверен.** [Файлы и отчёт](../JSONS/web/components/web-corp/Onboarding%20Tooltip%20%5BD%5D/code-connect/README.md). Named OnboardingTooltip из `arui-private/onboarding-tooltip`; 12 вариантов + set preview, 7 групп тестов. Сохраняются тексты, placement и zero-based выбранный шаг; нужны real anchor/visible/navigation callbacks. API проверен через точные props projections; полный strict implementation check с текущим host дал 13 диагностик, успешная сборка SDK не заявлена. |
 | CC-EXT-03 | TabsView Desktop / Mobile Web | **Опубликован и проверен.** [Файлы и отчёт](../JSONS/web/components/web-corp/TabsView/code-connect/README.md). Публичный responsive TabsView из `arui-private/tabs-view`, breakpoint 768. Четыре варианта normal/Skeleton и два set native preview; четыре прямых MCP snippets, 8 групп тестов. Set-level MCP lookup — timeout; отсутствие связи не утверждается. Типы API проверены с точной Base props projection; browser и полный SDK отдельно не проверены. |
+| CC-EXT-04 | PaymentMaskedNumber | **Универсальный Code Connect опубликован и проверен 23.11.2026, r2.** [Файлы и отчёт](../JSONS/web/components/web-corp/PaymentMaskedNumber/code-connect/README.md). Named export из `arui-private/payment-masked-number`, source 81.5.1. Один public root для Desktop/Mobile Web; 7 групп тестов, root preview + 8 port probes: 8 PASS и ожидаемый отказ SwapMe. r2 исправляет поиск включённого вложенного Addon; проверены полные ancestor paths. Номер/общий стиль и при необходимости addon — реальные данные приложения; MCP snippet совпал с preview. Полный SDK/browser отдельно не проверены. |
+| CC-EXT-05 | CardImage | **Универсальный Code Connect опубликован и проверен 23.11.2026.** [Файлы и отчёт](../JSONS/web/components/web-corp/CardImage/code-connect/README.md). Named export из `arui-private/card-image`, source 81.5.1. 7 групп тестов; native preview 64 публичных вариантов + set. Два исключённых legacy XS/State узла недоступны API, отказ проверен синтетически. Нужны реальные cardId/alt, last4, holder и State icon приложения; M показывает last4 без префикса. MCP-проверка собственных snippets зафиксирована в receipt. Полный SDK/browser отдельно не проверены. |
 
 - [ ] **CC-EXT-03-SOURCE-01 · P1.** Согласовать синхронизацию selection в TabsView:
   activePrimaryTab и activeSecondaryTabId инициализируют внутренний state,

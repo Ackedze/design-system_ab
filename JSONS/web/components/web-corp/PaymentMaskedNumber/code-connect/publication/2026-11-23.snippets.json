@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-23",
+  "fileKey": "NrzEFUSTXgzOUmsfYym0xD",
+  "sessionId": "d8b9e439-541b-401b-a25e-ad1d3a5ba419",
+  "readbacks": [
+    {
+      "queryNodeId": "23266:258531",
+      "componentName": "PaymentMaskedNumber",
+      "source": "https://git.moscow.alfaintra.net/projects/EF/repos/arui-private/browse/src/payment-masked-number/payment-masked-number.tsx?at=8f6271ec9170899d1fff0db10086ae69ae24324f",
+      "version": "unknown",
+      "label": "React",
+      "hasTemplate": true,
+      "snippetImports": [
+        "import { PaymentMaskedNumber } from 'arui-private/payment-masked-number';",
+        "import type { ComponentProps } from 'react';"
+      ],
+      "snippetNestedFunctions": [],
+      "snippet": "type Props = ComponentProps<typeof PaymentMaskedNumber>;\n// number приходит из модели приложения. Цифры из макета не становятся production data.\n// className задаёт опубликованный парный text style и общий цветовой токен Major/Minor.\nfunction Example({ number, className }: {\n    number: Props['number']; className: NonNullable<Props['className']>;\n    \n    \n}) {\n    const type: Props['type'] = \"account\";\n    \n    const digits = /^[0-9]{20}$/;\n    if (!digits.test(number)) throw new Error('Нужен полный номер без разделителей');\n    if (!className.trim()) throw new Error('Нужен className с типографикой и общим цветовым токеном');\n    \n    return <PaymentMaskedNumber type={type} number={number} hideNumber={false}\n        className={className}\n    />;\n}"
+    }
+  ]
+}
